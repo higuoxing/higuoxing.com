@@ -1,6 +1,6 @@
 baseURL = "https://higuoxing.com/"
 title = "@higuoxing's site"
-theme = "planet"
+theme = "plain"
 defaultContentLanguage = "en"
 locale = "en"
 capitalizeListTitles = false
@@ -12,18 +12,6 @@ capitalizeListTitles = false
   author = "@higuoxing"
   description = "Notes on fun things."
   favicon_url = "/favicon.png"
-  avatar_url = "/avatar.png"
-
-  [params.style]
-    theme_color = "#0f1424"
-    accent = "#336bad"
-    accent_strong = "#26548b"
-    accent_soft = "rgba(51, 107, 173, 0.12)"
-    accent_contrast = "#ffffff"
-    dark_accent = "#6699ff"
-    dark_accent_strong = "#8ab0ff"
-    dark_accent_soft = "rgba(102, 153, 255, 0.15)"
-    dark_accent_contrast = "#0b1120"
 
 [markup]
   [markup.goldmark]

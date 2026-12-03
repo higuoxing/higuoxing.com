@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  {{ $description := .Description | default (.Summary | plainify) | default .Site.Params.description }}
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with .Site.Params.favicon_url }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">{{ end }}
+  {{ with .OutputFormats.Get "Markdown" }}<link rel="alternate" type="text/markdown" title="{{ $.Title }} (Markdown)" href="{{ .RelPermalink }}">{{ end }}
+  <link rel="alternate" type="text/plain" title="LLM Context" href="{{ "llms.txt" | relURL }}">
+  {{ $styles := slice (resources.Get "css/style.css") (resources.Get "css/syntax.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+      <a href="{{ "archive/" | relURL }}"{{ if eq .Section "archive" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Archive</a>
+      <a href="{{ "tags/" | relURL }}"{{ if eq .Section "tags" }} aria-current="{{ if eq .Kind "term" }}location{{ else }}page{{ end }}"{{ end }}>Tags</a>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer"><small>© {{ now.Year }} {{ .Site.Params.author }}</small></footer>
+</body>
+</html>

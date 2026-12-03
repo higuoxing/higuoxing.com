@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <h1>Blog</h1>
+  {{ with .Site.Params.description }}<p>{{ . }}</p>{{ end }}
+  {{ .Content }}
+  {{ partial "posts.html" .Site.RegularPages }}
+{{ end }}
