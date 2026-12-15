@@ -4,6 +4,12 @@
       <h1>{{ .Title }}</h1>
       <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ with .GetTerms "tags" }} · {{ range $i, $tag := . }}{{ if $i }}, {{ end }}<a href="{{ $tag.RelPermalink }}">{{ $tag.LinkTitle }}</a>{{ end }}{{ end }}</p>
     </header>
+    {{ if .Fragments.Headings }}
+    <details class="toc" open>
+      <summary>Table of contents</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
     {{ .Content }}
   </article>
 {{ end }}
